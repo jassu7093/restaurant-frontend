@@ -1,0 +1,398 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Customer Home Dashboard — FoodHub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6cdfaa2cf6f44102===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#F97316',
+        'on-brand-orange': '#1F2937',
+        'brand-charcoal': '#1F2937',
+        'on-brand-charcoal': '#FFFFFF',
+        'brand-cream': '#FFF9F2',
+        'on-brand-cream': '#1F2937',
+        'primary': '#C2410C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F97316',
+        'on-primary-container': '#1F2937',
+        'primary-soft': '#FFEDE6',
+        'on-primary-soft': '#783200',
+        'secondary': '#1F2937',
+        'on-secondary': '#FFFFFF',
+        'secondary-soft': '#F3F4F6',
+        'on-secondary-soft': '#1F2937',
+        'surface': '#FFF9F2',
+        'on-surface': '#1F2937',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1F2937',
+        'surface-muted': '#F6EFE7',
+        'on-surface-muted': '#4B5563',
+        'surface-hover': '#F9F3EC',
+        'on-surface-hover': '#1F2937',
+        'outline': '#6B7280',
+        'outline-variant': '#E5DDD3',
+        'status-accepted': '#1D4ED8',
+        'on-status-accepted': '#FFFFFF',
+        'status-accepted-bg': '#EFF6FF',
+        'on-status-accepted-bg': '#1E3A8A',
+        'status-preparing': '#C2410C',
+        'on-status-preparing': '#FFFFFF',
+        'status-preparing-bg': '#FFF7ED',
+        'on-status-preparing-bg': '#7C2D12',
+        'status-ready': '#15803D',
+        'on-status-ready': '#FFFFFF',
+        'status-ready-bg': '#F0FDF4',
+        'on-status-ready-bg': '#14532D',
+        'status-completed': '#374151',
+        'on-status-completed': '#FFFFFF',
+        'status-completed-bg': '#F3F4F6',
+        'on-status-completed-bg': '#1F2937',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex flex-col">
+  <!-- Customer App Header -->
+  <header class="sticky top-0 z-30 bg-surface-card border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl h-16 flex items-center justify-between gap-gutter-md">
+      <a href="../customer-home/CustomerHome.html" class="flex items-center gap-gutter-sm shrink-0">
+        <span class="w-9 h-9 rounded-md bg-brand-orange text-on-brand-orange flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant_menu</span>
+        </span>
+        <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">FoodHub</span>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-gutter-lg" aria-label="Primary navigation">
+        <a href="../customer-home/CustomerHome.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary border-b-2 border-primary py-5">Home</a>
+        <a href="../customer-menu/CustomerMenu.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface py-5">Menu</a>
+        <a href="../customer-orders/CustomerOrders.html" data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-muted hover:text-on-surface py-5">My Orders</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <a href="../shopping-cart/ShoppingCart.html" aria-label="Shopping cart, 3 items" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-muted text-on-surface hover:bg-surface-hover transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_cart</span>
+          <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" aria-hidden="true" class="absolute -top-1 -right-1 inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-primary text-on-primary">
+            <span id="cart-count" data-design-text-token="label-sm" class="font-label text-label-sm tabular-nums">3</span>
+          </span>
+        </a>
+
+        <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD4ePEWUL-ZDD6JCLcKpN8Q7mDAQh58PUSW9vYjpR-sNI2ybYsyWNtqdrjfwjLOaUynHdkjUjG9NJSMB24hsQQmRccUW3tBEa9807LLjX9iNoWIbWjZNDR2WCkberbZtueiDkRWEF5ZyC6wS5gl1dszjps94gg_bOOErJLJ1HR0HMYUQCTQRVYsiBmonzzUrjWXGEYjcjB9Wu4YJ-sKqb35JkwqZAPyKCFo8FOwB6oofar2BBjP8hjJyps" alt="Ananya Verma" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-stitch-original-src="7dd0dd56868e5d14===../../images/avatar_customer.jpg">
+          <span data-design-text-token="label-md" class="hidden sm:inline font-label text-label-md text-on-surface">Ananya Verma</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-md lg:px-gutter-xl py-gutter-xl flex flex-col gap-section">
+    <!-- Hero Banner -->
+    <section class="relative rounded-xl overflow-hidden bg-secondary min-h-[360px] flex items-center">
+      <img src="https://lh3.googleusercontent.com/aida/ALJJyrDoEguCt-GZX-vUKnzJDKBur_Tbyn29mSybqFzs1Ooht8jcqZ7mLQYVxmot8il_34He4JqtQUOmnzSdQiIy9H2lOeOrMsBXJttmlsMPbvMlmx51jLZiLvvLkCWFu08ZQoGVLCSbgomg0vA99M0lhlZz5abQSqXeo-myPWnHY6WfOECTERpZRl4MGtWYZzZkk9JgqccRChgpH0p2uKRZaRuR0fNKcFaE0-ZKq7QAhw2CPyDw-d4nagdiS4QrbA" alt="Appetizing Indian food spread with biryani, paneer butter masala, and naan" class="absolute inset-0 w-full h-full object-cover" data-stitch-original-src="2ca6910295be0dd8===../../images/hero_indian_feast.jpg">
+      <div class="absolute inset-0 bg-secondary/70"></div>
+      <div class="relative z-10 max-w-2xl p-gutter-xl lg:p-section flex flex-col gap-gutter-md">
+        <span data-design-text-token="label-md" class="inline-flex self-start items-center gap-1.5 px-3 py-1 rounded-full bg-brand-orange text-on-brand-orange font-label text-label-md">
+          Fresh from our kitchen
+        </span>
+        <h1 data-design-text-token="display-lg" class="font-headline text-display-lg-mobile lg:text-display-lg text-on-secondary text-balance">
+          Delicious food, just a few clicks away.
+        </h1>
+        <p data-design-text-token="body-lg" class="font-body text-body-lg text-on-secondary/90 text-pretty max-w-xl">
+          Handcrafted Hyderabadi biryanis, crisp dosas, rich curries, and wood-fired classics prepared fresh to order.
+        </p>
+        <div class="pt-gutter-xs">
+          <a href="../customer-menu/CustomerMenu.html" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded-md bg-primary text-on-primary shadow-sm hover:opacity-95 transition-colors duration-state-change">
+            <span data-design-text-token="label-lg" class="font-label text-label-lg">Explore Menu</span>
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search Bar -->
+    <section class="flex flex-col gap-gutter-md">
+      <div class="bg-surface-card rounded-lg border border-outline-variant p-gutter-md shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center gap-gutter-md">
+        <div class="relative flex-1 flex items-center">
+          <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-outline text-[20px] pointer-events-none">search</span>
+          <input type="search" placeholder="Search for biryani, masala dosa, paneer butter masala, pizza..." class="w-full pl-11 pr-4 py-2.5 rounded-md bg-surface text-on-surface border border-outline-variant placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none text-body-md font-body">
+        </div>
+        <a href="../customer-menu/CustomerMenu.html" class="inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-2.5 rounded-md bg-secondary text-on-secondary hover:opacity-95 transition-colors duration-state-change">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg">Search Menu</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Food Categories -->
+    <section class="flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Browse Categories</h2>
+        <a href="../customer-menu/CustomerMenu.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:underline">View all</a>
+      </div>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
+        <a href="../customer-menu/CustomerMenu.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-surface-card border border-outline-variant p-gutter-md flex flex-col items-center gap-gutter-sm hover:border-primary hover:shadow-md transition-all duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMSaelvk2ka-vK8BYor6pTyMe6A8xtKPZSZvPAhKSirz82l7JP9gYEmDiY0jkTDw0rV9ubjOoFHHTOxaQKUL3RDSn5lePPqQ1pZyaRq_KtNVpyJCx1p8gyzZmnhv8jb-UL6fIDSXy91cWaiTxX-WmKtlxpeynnYcLZd-BSVbpYyIqPCT-_uxr45wkh6Q_yxm74VSnov0yDRf0emuewtR6r6X1S_BNn0othE2_Ql_2DV4kpswqfdQ" alt="Biryani" class="w-20 h-20 rounded-full object-cover" data-stitch-original-src="a01a4a3aeb1a82aa===../../images/dish_biryani.jpg">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-card">Biryani</span>
+        </a>
+        <a href="../customer-menu/CustomerMenu.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-surface-card border border-outline-variant p-gutter-md flex flex-col items-center gap-gutter-sm hover:border-primary hover:shadow-md transition-all duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9T8c_gllFL7vGP_Ta4p1cxR5FnaHkOh-V0H4o3BaIoob9NKyRt4yLtRNF7YMMbnsNmmEJn5Lu6SQbPV-ac7t6wFNH1ThZcnLcD50p0mnJ576TO8pxvYlp29mIHENg7uz6r4BCcJG412mheCy1CMU5c-8WrXKCIx0QDu1Oz--pVAmtO4MYgeWZT4GzIXhKI6AgIpXl8a7zxVQSPJafNA5UCGVekda9wcJaELk3YA-0v7uOgw" alt="South Indian" class="w-20 h-20 rounded-full object-cover" data-stitch-original-src="f7a150d1ea2ff653===../../images/dish_dosa.jpg">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-card">South Indian</span>
+        </a>
+        <a href="../customer-menu/CustomerMenu.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-surface-card border border-outline-variant p-gutter-md flex flex-col items-center gap-gutter-sm hover:border-primary hover:shadow-md transition-all duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnMmXzpuUednZNjvlefkE7hwdQw3vUuJOTNHaqJ94ut6QCC4_mPt9YZCup3Ms1FLRtaP3rRsMReAWvftxaQUYpJkPpH635abKnRaVjsoruzltm15WXpb2D5waclXNNEXWacqrTk8HNw0r59OVl5XfyfsXPYTeTicR1G1dPMi1QyL4H4yFxuXnc_k5zWbDZY84gpZEpFe_FDRKlhOvE-HybAE0rLxECsb9Maj3TlBh91w9xMU9Q" alt="North Indian" class="w-20 h-20 rounded-full object-cover" data-stitch-original-src="3fc2b283b5f46671===../../images/dish_paneer.jpg">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-card">Curries</span>
+        </a>
+        <a href="../customer-menu/CustomerMenu.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-surface-card border border-outline-variant p-gutter-md flex flex-col items-center gap-gutter-sm hover:border-primary hover:shadow-md transition-all duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDz83wO3RPKW9VScYWHK-Nfzl3aWEj7MZIIHBFoD3SCAaOi5IlAyAJR1DscpA9nUOGZfU1YaKfvmgQcvgrDDt5NorO0Jb35277Pr349aGwJ3w0jmVbd4g_cBc1HJxYnGoEqP5JcFUxa30CA7J126nNctq84xy9y36aiPDLrLQ_cyG-YA1nIwcGl9FKSmE3WsDObKLz8gZEQkj7KURWpewDQJnC6U6HFjAuHKMeIoZagCGSdqyM" alt="Pizza" class="w-20 h-20 rounded-full object-cover" data-stitch-original-src="a3e4d82d5effde20===../../images/dish_pizza.jpg">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-card">Pizza</span>
+        </a>
+        <a href="../customer-menu/CustomerMenu.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-surface-card border border-outline-variant p-gutter-md flex flex-col items-center gap-gutter-sm hover:border-primary hover:shadow-md transition-all duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAwE5kb8OC_-4QpXPBqBi8qiekhWNVA7FROeU4yAYxPKNUpLDBIcf8M0bu4PUGsN_uvOsgDXVLEG_9E-C7gktAfj6YYMpdjxWfNNlgkLM6uQ3E8IdRKtfFyG1IpgJg3Wi0BtNC3e2RMCPTOKhmLvXL0lqWHPcUg9A7ixckHFa8ssMmYq4t6LNzFhf2AUdK1c32x6PHjiojTdDA1YiDLOxBESCuwy9LFWpQlpEHliwUp9AVt-H9" alt="Burgers" class="w-20 h-20 rounded-full object-cover" data-stitch-original-src="eb6677241a3608d2===../../images/dish_burger.jpg">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-card">Burgers</span>
+        </a>
+        <a href="../customer-menu/CustomerMenu.html" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-lg bg-surface-card border border-outline-variant p-gutter-md flex flex-col items-center gap-gutter-sm hover:border-primary hover:shadow-md transition-all duration-state-change">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD64Jyraf82edRhCHmvMys4f7G5kIK52JEHeyDigtHElL0uEZdjHvyVQ4h57X7Waahvnh3Q9I6mL5Cu6prn61gfRU3VZDDHJa9LXRB2ht3K-B-QI6yAOGSMNZ_sSIoojTdV_bnBmaTINQwhU16np4yzixlCHqWP4Vls5dlzg8m13q1bv8GTlLu2Z2TVFL6TquYXHJKUHU797kShwVn6_-mBt6u_9_Q1S61Uc4-AKjn1ov_vC3YGYE_L-Bs" alt="Fried Rice" class="w-20 h-20 rounded-full object-cover" data-stitch-original-src="1b9938bf8df0ab12===../../images/dish_fried_rice.jpg">
+          <span data-design-text-token="label-lg" class="font-label text-label-lg text-on-surface-card">Fried Rice</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Popular Dishes -->
+    <section class="flex flex-col gap-gutter-lg">
+      <div class="flex items-center justify-between gap-gutter-md">
+        <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Popular Dishes</h2>
+        <a href="../customer-menu/CustomerMenu.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:underline">See full menu</a>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Card 1 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-card text-on-surface-card border border-outline-variant shadow-sm overflow-hidden flex flex-col h-full">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMSaelvk2ka-vK8BYor6pTyMe6A8xtKPZSZvPAhKSirz82l7JP9gYEmDiY0jkTDw0rV9ubjOoFHHTOxaQKUL3RDSn5lePPqQ1pZyaRq_KtNVpyJCx1p8gyzZmnhv8jb-UL6fIDSXy91cWaiTxX-WmKtlxpeynnYcLZd-BSVbpYyIqPCT-_uxr45wkh6Q_yxm74VSnov0yDRf0emuewtR6r6X1S_BNn0othE2_Ql_2DV4kpswqfdQ" alt="Hyderabadi Chicken Dum Biryani" class="w-full h-48 object-cover" data-stitch-original-src="a01a4a3aeb1a82aa===../../images/dish_biryani.jpg">
+          <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Hyderabadi Dum Biryani</h3>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">$15.99</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">Aromatic basmati rice slow-cooked with saffron, mint, and tender spiced chicken, served with raita.</p>
+          </div>
+          <footer class="px-gutter-md pb-gutter-md pt-gutter-xs flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-on-surface">
+              <span class="material-symbols-outlined text-[16px] text-brand-orange" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span> 4.9 (240)
+            </span>
+            <button type="button" onclick="incrementCart(this)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-primary text-on-primary hover:opacity-95 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_shopping_cart</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Add to Cart</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 2 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-card text-on-surface-card border border-outline-variant shadow-sm overflow-hidden flex flex-col h-full">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrB9T8c_gllFL7vGP_Ta4p1cxR5FnaHkOh-V0H4o3BaIoob9NKyRt4yLtRNF7YMMbnsNmmEJn5Lu6SQbPV-ac7t6wFNH1ThZcnLcD50p0mnJ576TO8pxvYlp29mIHENg7uz6r4BCcJG412mheCy1CMU5c-8WrXKCIx0QDu1Oz--pVAmtO4MYgeWZT4GzIXhKI6AgIpXl8a7zxVQSPJafNA5UCGVekda9wcJaELk3YA-0v7uOgw" alt="Crispy Masala Dosa" class="w-full h-48 object-cover" data-stitch-original-src="f7a150d1ea2ff653===../../images/dish_dosa.jpg">
+          <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Crispy Masala Dosa</h3>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">$11.49</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">Golden fermented rice crepe filled with spiced potato masala, coconut chutney, and hot sambar.</p>
+          </div>
+          <footer class="px-gutter-md pb-gutter-md pt-gutter-xs flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-on-surface">
+              <span class="material-symbols-outlined text-[16px] text-brand-orange" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span> 4.8 (185)
+            </span>
+            <button type="button" onclick="incrementCart(this)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-primary text-on-primary hover:opacity-95 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_shopping_cart</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Add to Cart</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 3 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-card text-on-surface-card border border-outline-variant shadow-sm overflow-hidden flex flex-col h-full">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDnMmXzpuUednZNjvlefkE7hwdQw3vUuJOTNHaqJ94ut6QCC4_mPt9YZCup3Ms1FLRtaP3rRsMReAWvftxaQUYpJkPpH635abKnRaVjsoruzltm15WXpb2D5waclXNNEXWacqrTk8HNw0r59OVl5XfyfsXPYTeTicR1G1dPMi1QyL4H4yFxuXnc_k5zWbDZY84gpZEpFe_FDRKlhOvE-HybAE0rLxECsb9Maj3TlBh91w9xMU9Q" alt="Paneer Butter Masala" class="w-full h-48 object-cover" data-stitch-original-src="3fc2b283b5f46671===../../images/dish_paneer.jpg">
+          <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Paneer Butter Masala</h3>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">$14.25</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">Soft cottage cheese cubes simmered in a velvety tomato-cashew gravy finished with butter and fenugreek.</p>
+          </div>
+          <footer class="px-gutter-md pb-gutter-md pt-gutter-xs flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-on-surface">
+              <span class="material-symbols-outlined text-[16px] text-brand-orange" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span> 4.9 (312)
+            </span>
+            <button type="button" onclick="incrementCart(this)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-primary text-on-primary hover:opacity-95 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_shopping_cart</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Add to Cart</span>
+            </button>
+          </footer>
+        </article>
+      </div>
+    </section>
+
+    <!-- Recommended Dishes -->
+    <section class="flex flex-col gap-gutter-lg">
+      <h2 data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Recommended For You</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Card 4 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-card text-on-surface-card border border-outline-variant shadow-sm overflow-hidden flex flex-col h-full">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDz83wO3RPKW9VScYWHK-Nfzl3aWEj7MZIIHBFoD3SCAaOi5IlAyAJR1DscpA9nUOGZfU1YaKfvmgQcvgrDDt5NorO0Jb35277Pr349aGwJ3w0jmVbd4g_cBc1HJxYnGoEqP5JcFUxa30CA7J126nNctq84xy9y36aiPDLrLQ_cyG-YA1nIwcGl9FKSmE3WsDObKLz8gZEQkj7KURWpewDQJnC6U6HFjAuHKMeIoZagCGSdqyM" alt="Wood-Fired Tandoori Pizza" class="w-full h-48 object-cover" data-stitch-original-src="a3e4d82d5effde20===../../images/dish_pizza.jpg">
+          <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Tandoori Paneer Pizza</h3>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">$16.50</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">Hand-stretched blistered crust topped with smoky tandoori paneer, red onions, and fresh mozzarella.</p>
+          </div>
+          <footer class="px-gutter-md pb-gutter-md pt-gutter-xs flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-on-surface">
+              <span class="material-symbols-outlined text-[16px] text-brand-orange" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span> 4.7 (128)
+            </span>
+            <button type="button" onclick="incrementCart(this)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-primary text-on-primary hover:opacity-95 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_shopping_cart</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Add to Cart</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 5 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-card text-on-surface-card border border-outline-variant shadow-sm overflow-hidden flex flex-col h-full">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrCAwE5kb8OC_-4QpXPBqBi8qiekhWNVA7FROeU4yAYxPKNUpLDBIcf8M0bu4PUGsN_uvOsgDXVLEG_9E-C7gktAfj6YYMpdjxWfNNlgkLM6uQ3E8IdRKtfFyG1IpgJg3Wi0BtNC3e2RMCPTOKhmLvXL0lqWHPcUg9A7ixckHFa8ssMmYq4t6LNzFhf2AUdK1c32x6PHjiojTdDA1YiDLOxBESCuwy9LFWpQlpEHliwUp9AVt-H9" alt="Crispy Spiced Chicken Burger" class="w-full h-48 object-cover" data-stitch-original-src="eb6677241a3608d2===../../images/dish_burger.jpg">
+          <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Masala Crunch Burger</h3>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">$12.99</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">Buttermilk-fried spiced chicken fillet, aged cheddar, mint mayo, and seasoned fries on toasted brioche.</p>
+          </div>
+          <footer class="px-gutter-md pb-gutter-md pt-gutter-xs flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-on-surface">
+              <span class="material-symbols-outlined text-[16px] text-brand-orange" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span> 4.8 (164)
+            </span>
+            <button type="button" onclick="incrementCart(this)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-primary text-on-primary hover:opacity-95 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_shopping_cart</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Add to Cart</span>
+            </button>
+          </footer>
+        </article>
+
+        <!-- Card 6 -->
+        <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="rounded-lg bg-surface-card text-on-surface-card border border-outline-variant shadow-sm overflow-hidden flex flex-col h-full">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrD64Jyraf82edRhCHmvMys4f7G5kIK52JEHeyDigtHElL0uEZdjHvyVQ4h57X7Waahvnh3Q9I6mL5Cu6prn61gfRU3VZDDHJa9LXRB2ht3K-B-QI6yAOGSMNZ_sSIoojTdV_bnBmaTINQwhU16np4yzixlCHqWP4Vls5dlzg8m13q1bv8GTlLu2Z2TVFL6TquYXHJKUHU797kShwVn6_-mBt6u_9_Q1S61Uc4-AKjn1ov_vC3YGYE_L-Bs" alt="Schezwan Fried Rice" class="w-full h-48 object-cover" data-stitch-original-src="1b9938bf8df0ab12===../../images/dish_fried_rice.jpg">
+          <div class="p-gutter-md flex flex-col gap-gutter-xs flex-1">
+            <header class="flex items-start justify-between gap-gutter-sm">
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface-card">Schezwan Wok Fried Rice</h3>
+              <span data-design-text-token="label-lg" class="font-label text-label-lg text-primary tabular-nums">$11.99</span>
+            </header>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted text-pretty">High-flame wok-tossed rice with roasted garlic, crunchy vegetables, scallions, and house chili oil.</p>
+          </div>
+          <footer class="px-gutter-md pb-gutter-md pt-gutter-xs flex items-center justify-between gap-gutter-sm">
+            <span data-design-text-token="label-md" class="inline-flex items-center gap-1 font-label text-label-md text-on-surface">
+              <span class="material-symbols-outlined text-[16px] text-brand-orange" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">star</span> 4.7 (142)
+            </span>
+            <button type="button" onclick="incrementCart(this)" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-primary text-on-primary hover:opacity-95 transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">add_shopping_cart</span>
+              <span data-design-text-token="label-md" class="font-label text-label-md">Add to Cart</span>
+            </button>
+          </footer>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-surface-card border-t border-outline-variant py-gutter-lg mt-section">
+    <div class="max-w-7xl mx-auto px-gutter-md lg:px-gutter-xl flex flex-col sm:flex-row items-center justify-between gap-gutter-sm">
+      <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">© 2026 FoodHub Kitchens. Freshly prepared, delivered with care.</span>
+      <div class="flex items-center gap-gutter-md">
+        <a href="../customer-menu/CustomerMenu.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-primary">Menu</a>
+        <a href="../customer-orders/CustomerOrders.html" data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted hover:text-primary">Track Order</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    function incrementCart(btn) {
+      const countEl = document.getElementById('cart-count');
+      countEl.textContent = String(parseInt(countEl.textContent, 10) + 1);
+      const label = btn.querySelector('span:last-child');
+      const prev = label.textContent;
+      label.textContent = 'Added!';
+      setTimeout(() => { label.textContent = prev; }, 900);
+    }
+  </script>
+
+
+</body></html>

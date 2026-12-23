@@ -1,0 +1,6 @@
+{
+  "name": "FoodHub",
+  "description": "Restaurant ordering, live kitchen display, and owner operations portal with customer, kitchen staff, and owner workflows.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

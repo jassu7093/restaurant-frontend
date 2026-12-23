@@ -1,0 +1,407 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Owner Dashboard — FoodHub</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="6cdfaa2cf6f44102===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'brand-orange': '#F97316',
+        'on-brand-orange': '#1F2937',
+        'brand-charcoal': '#1F2937',
+        'on-brand-charcoal': '#FFFFFF',
+        'brand-cream': '#FFF9F2',
+        'on-brand-cream': '#1F2937',
+        'primary': '#C2410C',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#F97316',
+        'on-primary-container': '#1F2937',
+        'primary-soft': '#FFEDE6',
+        'on-primary-soft': '#783200',
+        'secondary': '#1F2937',
+        'on-secondary': '#FFFFFF',
+        'secondary-soft': '#F3F4F6',
+        'on-secondary-soft': '#1F2937',
+        'surface': '#FFF9F2',
+        'on-surface': '#1F2937',
+        'surface-card': '#FFFFFF',
+        'on-surface-card': '#1F2937',
+        'surface-muted': '#F6EFE7',
+        'on-surface-muted': '#4B5563',
+        'surface-hover': '#F9F3EC',
+        'on-surface-hover': '#1F2937',
+        'outline': '#6B7280',
+        'outline-variant': '#E5DDD3',
+        'status-accepted': '#1D4ED8',
+        'on-status-accepted': '#FFFFFF',
+        'status-accepted-bg': '#EFF6FF',
+        'on-status-accepted-bg': '#1E3A8A',
+        'status-preparing': '#C2410C',
+        'on-status-preparing': '#FFFFFF',
+        'status-preparing-bg': '#FFF7ED',
+        'on-status-preparing-bg': '#7C2D12',
+        'status-ready': '#15803D',
+        'on-status-ready': '#FFFFFF',
+        'status-ready-bg': '#F0FDF4',
+        'on-status-ready-bg': '#14532D',
+        'status-completed': '#374151',
+        'on-status-completed': '#FFFFFF',
+        'status-completed-bg': '#F3F4F6',
+        'on-status-completed-bg': '#1F2937',
+        'error': '#B91C1C',
+        'on-error': '#FFFFFF',
+        'error-container': '#FEE2E2',
+        'on-error-container': '#7F1D1D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '10px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Poppins"', 'sans-serif'],
+        'headline': ['"Poppins"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"JetBrains Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['44px', { lineHeight: '52px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-md': ['24px', { lineHeight: '32px', letterSpacing: '-0.15px', fontWeight: '600' }],
+        'headline-sm': ['18px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.4px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-screen flex">
+  <!-- Fixed Left Sidebar -->
+  <aside class="w-64 shrink-0 bg-secondary text-on-secondary min-h-screen flex flex-col justify-between p-gutter-lg hidden lg:flex">
+    <div class="flex flex-col gap-gutter-xl">
+      <a href="../owner-dashboard/OwnerDashboard.html" class="flex items-center gap-gutter-sm">
+        <span class="w-9 h-9 rounded-md bg-brand-orange text-on-brand-orange flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">restaurant_menu</span>
+        </span>
+        <div>
+          <span data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-secondary block leading-tight">FoodHub</span>
+          <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-secondary/70">Owner Portal</span>
+        </div>
+      </a>
+
+      <nav class="flex flex-col gap-1.5" aria-label="Owner sidebar navigation">
+        <a href="../owner-dashboard/OwnerDashboard.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-md bg-brand-orange text-on-brand-orange font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">dashboard</span>
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </a>
+        <a href="../owner-orders/OwnerOrderManagement.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-md text-on-secondary/80 hover:bg-on-secondary/10 hover:text-on-secondary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+          <span data-design-text-token="label-lg">Orders</span>
+        </a>
+        <a href="../owner-products/OwnerProductManagement.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-md text-on-secondary/80 hover:bg-on-secondary/10 hover:text-on-secondary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">fastfood</span>
+          <span data-design-text-token="label-lg">Products</span>
+        </a>
+        <a href="../owner-categories/CategoryManagement.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-md text-on-secondary/80 hover:bg-on-secondary/10 hover:text-on-secondary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">category</span>
+          <span data-design-text-token="label-lg">Categories</span>
+        </a>
+        <a href="../owner-kitchen-staff/KitchenStaffManagement.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-md text-on-secondary/80 hover:bg-on-secondary/10 hover:text-on-secondary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">badge</span>
+          <span data-design-text-token="label-lg">Kitchen Staff</span>
+        </a>
+        <a href="#settings" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-md text-on-secondary/80 hover:bg-on-secondary/10 hover:text-on-secondary font-label text-label-lg">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">settings</span>
+          <span data-design-text-token="label-lg">Settings</span>
+        </a>
+      </nav>
+    </div>
+
+    <a href="../login/Login.html" class="flex items-center gap-gutter-sm px-3.5 py-2.5 rounded-md text-on-secondary/80 hover:bg-on-secondary/10 hover:text-on-secondary font-label text-label-lg">
+      <span class="material-symbols-outlined text-[20px]" aria-hidden="true">logout</span>
+      <span data-design-text-token="label-lg">Logout</span>
+    </a>
+  </aside>
+
+  <!-- Main Workspace -->
+  <div class="flex-1 flex flex-col min-w-0">
+    <!-- Top Header -->
+    <header class="sticky top-0 z-20 bg-surface-card border-b border-outline-variant h-16 px-gutter-lg flex items-center justify-between gap-gutter-md">
+      <div class="relative w-full max-w-md flex items-center">
+        <span aria-hidden="true" class="material-symbols-outlined absolute left-3.5 text-outline text-[20px] pointer-events-none">search</span>
+        <input type="search" placeholder="Search orders, dishes, or staff..." class="w-full pl-11 pr-3.5 py-2 rounded-md bg-surface text-on-surface border border-outline-variant placeholder:text-outline focus:border-primary focus:ring-2 focus:ring-primary-soft focus:outline-none text-body-md font-body">
+      </div>
+
+      <div class="flex items-center gap-gutter-md shrink-0">
+        <button type="button" aria-label="Notifications" class="relative inline-flex items-center justify-center w-10 h-10 rounded-full bg-surface-muted text-on-surface hover:bg-surface-hover">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="absolute top-2 right-2.5 w-2.5 h-2.5 rounded-full bg-brand-orange"></span>
+        </button>
+
+        <div class="flex items-center gap-gutter-sm pl-gutter-sm border-l border-outline-variant">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrDsQ2TfH38Nes46YOV_PrxIqYFF0YtmkxuE7QWlmYVlh9u7sm3rPF8JO9CO6bVwXoNNcZvBeiAGMkZ_lYjVQYGHhkWhmEPr62T3Dcr3rD_LIoypRvqH0pWCidyqwXUt9P7jEESy-KEjcdrM5ICaZdL7YhczjPcmfDZdrCzVwBcjCE2Wuyc3lHEUkFNJIBj73KCRfwL6q1qWtKQ80wMFacFdGvUL3xkBaza-pNr20PPCUltY0jpbeQ" alt="Rohan Kulkarni" class="w-9 h-9 rounded-full object-cover border border-outline-variant" data-stitch-original-src="95f80573c160e774===../../images/avatar_owner.jpg">
+          <div class="hidden sm:block">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface block leading-tight">Rohan Kulkarni</span>
+            <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Restaurant Owner</span>
+          </div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1 p-gutter-lg lg:p-gutter-xl flex flex-col gap-gutter-xl">
+      <div class="flex flex-col gap-gutter-xs">
+        <h1 data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface">Dashboard Overview</h1>
+        <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Real-time restaurant performance, revenue analytics, and incoming orders.</p>
+      </div>
+
+      <!-- 4 KPI Cards -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter-md items-stretch">
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-card border border-outline-variant shadow-sm p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total Orders</span>
+            <span class="w-9 h-9 rounded-full bg-primary-soft text-on-primary-soft flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_bag</span>
+            </span>
+          </header>
+          <div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface-card tabular-nums">3,842</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-status-ready">+8.2% vs last month</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-card border border-outline-variant shadow-sm p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Today&#39;s Orders</span>
+            <span class="w-9 h-9 rounded-full bg-status-accepted-bg text-on-status-accepted-bg flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">receipt_long</span>
+            </span>
+          </header>
+          <div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface-card tabular-nums">148</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-status-ready">+12.4% from yesterday</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-card border border-outline-variant shadow-sm p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Total Revenue</span>
+            <span class="w-9 h-9 rounded-full bg-status-ready-bg text-on-status-ready-bg flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">payments</span>
+            </span>
+          </header>
+          <div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface-card tabular-nums">$68,490</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-status-ready">+15.1% vs last month</p>
+          </div>
+        </article>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-lg bg-surface-card border border-outline-variant shadow-sm p-gutter-lg flex flex-col justify-between gap-gutter-sm">
+          <header class="flex items-center justify-between">
+            <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Pending Orders</span>
+            <span class="w-9 h-9 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">pending_actions</span>
+            </span>
+          </header>
+          <div>
+            <p data-design-text-token="headline-lg" class="font-headline text-headline-lg text-on-surface-card tabular-nums">7</p>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-warning">Awaiting owner review</p>
+          </div>
+        </article>
+      </div>
+
+      <!-- Charts Row -->
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-gutter-lg items-stretch">
+        <!-- Sales Analytics Chart -->
+        <section class="lg:col-span-2 rounded-lg bg-surface-card border border-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <div>
+              <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-card">Sales Analytics</h2>
+              <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Weekly revenue performance (Mon – Sun)</p>
+            </div>
+            <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">$12,480 this week</span>
+          </div>
+
+          <div class="h-56 flex items-end justify-between gap-gutter-sm pt-gutter-md border-b border-outline-variant pb-2">
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full max-w-[44px] h-[52%] rounded-t-md bg-primary-soft hover:bg-brand-orange transition-colors"></div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Mon</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full max-w-[44px] h-[64%] rounded-t-md bg-primary-soft hover:bg-brand-orange transition-colors"></div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Tue</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full max-w-[44px] h-[58%] rounded-t-md bg-primary-soft hover:bg-brand-orange transition-colors"></div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Wed</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full max-w-[44px] h-[76%] rounded-t-md bg-brand-orange"></div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Thu</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full max-w-[44px] h-[90%] rounded-t-md bg-primary"></div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Fri</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full max-w-[44px] h-[96%] rounded-t-md bg-primary"></div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Sat</span>
+            </div>
+            <div class="flex-1 flex flex-col items-center gap-2 h-full justify-end">
+              <div class="w-full max-w-[44px] h-[84%] rounded-t-md bg-brand-orange"></div>
+              <span data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Sun</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Popular Products Chart -->
+        <section class="rounded-lg bg-surface-card border border-outline-variant shadow-sm p-gutter-lg flex flex-col gap-gutter-md">
+          <div>
+            <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface-card">Popular Products</h2>
+            <p data-design-text-token="body-sm" class="font-body text-body-sm text-on-surface-muted">Share of orders this week</p>
+          </div>
+
+          <div class="flex flex-col gap-gutter-md">
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-card">Hyderabadi Dum Biryani</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-primary tabular-nums">34%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-muted overflow-hidden">
+                <div class="h-full w-[34%] rounded-full bg-primary"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-card">Paneer Butter Masala</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-card tabular-nums">26%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-muted overflow-hidden">
+                <div class="h-full w-[26%] rounded-full bg-brand-orange"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-card">Crispy Masala Dosa</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-card tabular-nums">21%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-muted overflow-hidden">
+                <div class="h-full w-[21%] rounded-full bg-secondary"></div>
+              </div>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <div class="flex items-center justify-between">
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-card">Tandoori Paneer Pizza</span>
+                <span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-card tabular-nums">19%</span>
+              </div>
+              <div class="w-full h-2.5 rounded-full bg-surface-muted overflow-hidden">
+                <div class="h-full w-[19%] rounded-full bg-outline"></div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Recent Orders Table -->
+      <section class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h2 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-on-surface">Recent Orders</h2>
+          <a href="../owner-orders/OwnerOrderManagement.html" data-design-text-token="label-lg" class="font-label text-label-lg text-primary hover:underline">Manage all orders</a>
+        </div>
+
+        <div data-component-id="table-standard" data-component-type="table" data-component-variant="standard" class="w-full overflow-x-auto rounded-lg bg-surface-card border border-outline-variant shadow-sm">
+          <table class="w-full text-left border-collapse">
+            <thead class="bg-surface-muted border-b border-outline-variant">
+              <tr>
+                <th scope="col" class="px-gutter-md py-3.5"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Order ID</span></th>
+                <th scope="col" class="px-gutter-md py-3.5"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Customer</span></th>
+                <th scope="col" class="px-gutter-md py-3.5"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Items</span></th>
+                <th scope="col" class="px-gutter-md py-3.5"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Amount</span></th>
+                <th scope="col" class="px-gutter-md py-3.5"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-muted">Status</span></th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-outline-variant">
+              <tr class="hover:bg-surface-hover">
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-card tabular-nums">#FH-2052</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card">Vikram Mehta</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">2 × Hyderabadi Dum Biryani</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-card tabular-nums">$31.98</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-accepted-bg text-on-status-accepted-bg font-label text-label-sm">Accepted</span></td>
+              </tr>
+              <tr class="hover:bg-surface-hover">
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-card tabular-nums">#FH-2051</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card">Ananya Verma</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Biryani, Masala Dosa, Paneer Butter Masala</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-card tabular-nums">$46.81</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-preparing-bg text-on-status-preparing-bg font-label text-label-sm">Preparing</span></td>
+              </tr>
+              <tr class="hover:bg-surface-hover">
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="mono-md" class="font-mono text-mono-md text-on-surface-card tabular-nums">#FH-2050</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-card">Siddharth Rao</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-muted">Tandoori Paneer Pizza, Masala Burger</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="label-md" class="font-label text-label-md text-on-surface-card tabular-nums">$29.49</span></td>
+                <td class="px-gutter-md py-3.5"><span data-design-text-token="label-sm" class="inline-flex items-center px-2.5 py-1 rounded-full bg-status-ready-bg text-on-status-ready-bg font-label text-label-sm">Ready</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>
